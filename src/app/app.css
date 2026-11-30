@@ -1,0 +1,14 @@
+main {
+  font-family: sans-serif;
+  max-width: 32rem;
+  margin: 2rem auto;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.error {
+  color: #a40000;
+}

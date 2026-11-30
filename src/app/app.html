@@ -1,0 +1,21 @@
+<main>
+  <h1>Tareas de campo</h1>
+
+  <form [formGroup]="form" (ngSubmit)="crear()">
+    <label for="titulo">Titulo</label>
+    <input id="titulo" type="text" formControlName="titulo" />
+    <button type="submit">Crear</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <ul>
+    @for (tarea of tareas(); track tarea.id) {
+      <li>{{ tarea.titulo }} — {{ tarea.estado }}</li>
+    } @empty {
+      <li>No hay tareas.</li>
+    }
+  </ul>
+</main>
