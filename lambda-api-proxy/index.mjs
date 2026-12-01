@@ -1,17 +1,15 @@
 const API_ORIGIN =
   "http://tareasapi-env.eba-m3zxhbnx.us-east-2.elasticbeanstalk.com";
 
-const ALLOWED_ORIGIN = "https://master.d2ho0lrhmqiju2.amplifyapp.com";
+// No devolver headers CORS aquí si la Function URL ya tiene CORS,
+// porque headers duplicados hacen que el navegador falle con HTTP 0.
+// Con el proxy de Amplify tampoco hacen falta (mismo origen).
 
 export const handler = async (event) => {
   const method = event.requestContext?.http?.method || "GET";
 
   if (method === "OPTIONS") {
-    return {
-      statusCode: 204,
-      headers: corsHeaders(),
-      body: "",
-    };
+    return { statusCode: 204, headers: {}, body: "" };
   }
 
   const path = event.rawPath || "/api/tareas";
@@ -43,7 +41,6 @@ export const handler = async (event) => {
     return {
       statusCode: res.status,
       headers: {
-        ...corsHeaders(),
         "Content-Type": res.headers.get("content-type") || "application/json",
       },
       body: text,
@@ -51,10 +48,7 @@ export const handler = async (event) => {
   } catch (err) {
     return {
       statusCode: 502,
-      headers: {
-        ...corsHeaders(),
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         mensaje: "No se pudo contactar la API",
         detalle: String(err),
@@ -62,12 +56,3 @@ export const handler = async (event) => {
     };
   }
 };
-
-function corsHeaders() {
-  return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-    "Access-Control-Allow-Headers": "*",
-    "Access-Control-Allow-Methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
-    "Access-Control-Max-Age": "86400",
-  };
-}
