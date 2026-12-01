@@ -6,7 +6,7 @@ import { Tarea } from "./tareas";
 @Injectable({providedIn:'root'})
 export class TareaService{
     private readonly http = inject(HttpClient);
-    private readonly base = 'https://localhost:7279/api/tareas'
+    private readonly base = 'http://tareasapi-env.eba-m3zxhbnx.us-east-2.elasticbeanstalk.com/api/tareas'
     listar():Observable<Tarea[]>{
         return this.http.get<Tarea[]>(this.base);
     }
