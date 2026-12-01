@@ -25,8 +25,17 @@ export class App {
   }
 
   cargar(){
-    this.tareasApi.listar().subscribe({next: (lista) =>this.tareas.set(lista),
-      error: () =>this.error.set('No se pudo cargar la lista')
+    this.tareasApi.listar().subscribe({
+      next: (lista) => {
+        this.error.set('');
+        this.tareas.set(lista);
+      },
+      error: (err: HttpErrorResponse) => {
+        const detalle = err.status
+          ? `HTTP ${err.status}`
+          : (err.message || 'red bloqueada / mixed content');
+        this.error.set(`No se pudo cargar la lista (${detalle})`);
+      },
     });
   }
 
